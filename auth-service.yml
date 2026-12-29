@@ -1,20 +1,20 @@
 server:
-  port: 8888
+  port: 5001
 
 spring:
-  application:
-    name: config-server
+  datasource:
+    url: jdbc:mysql://localhost:3306/urbiyo_auth_db
+    username: root
+    password: ${DB_PASSWORD:root12345}
+    driver-class-name: com.mysql.cj.jdbc.Driver
 
-  cloud:
-    config:
-      server:
-        git:
-          uri: https://github.com/Venkatesh242002/urbiyo_config.git
-          default-label: main
-          clone-on-start: true
-          username: ${GITHUB_USERNAME}
-          password: ${GITHUB_TOKEN}
-          force-pull: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
 
 eureka:
   client:
