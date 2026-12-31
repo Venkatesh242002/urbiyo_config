@@ -8,12 +8,6 @@ spring:
     password: ${DB_PASSWORD:root12345}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
-  spring:
-    kafka:
-      bootstrap-servers: localhost:9092
-
-
-
 eureka:
   client:
     register-with-eureka: true
